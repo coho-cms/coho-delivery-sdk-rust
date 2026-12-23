@@ -1,0 +1,37 @@
+name: Check
+
+# Version branches only, such as v2026.3.1: pull requests into one, and commits to one.
+on:
+  pull_request:
+    branches: ['v*']
+  push:
+    branches: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: check · rust ${{ matrix.rust }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest Rust these crates support, and the newest.
+        rust: ['1.85', stable]
+    env:
+      RUSTFLAGS: -D warnings
+    steps:
+      - uses: actions/checkout@v5
+      - run: rustup toolchain install ${{ matrix.rust }} --profile minimal --component clippy,rustfmt
+      - run: rustup default ${{ matrix.rust }}
+      - run: cargo fmt --check
+        if: matrix.rust == '1.85'
+      - run: cargo clippy --locked --all-targets
+      # The tests compile the generated code in crates/coho-codegen/tests/expected, and compare
+      # it with what the generator writes.
+      - run: cargo test --locked
+      - run: cargo check --locked -p coho-delivery --no-default-features
+      - run: cargo doc --locked --no-deps
+        env:
+          RUSTDOCFLAGS: -D warnings

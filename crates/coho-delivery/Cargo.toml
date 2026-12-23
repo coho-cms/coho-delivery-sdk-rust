@@ -1,0 +1,37 @@
+[package]
+name = "coho-delivery"
+description = "Read content from Coho CMS: the delivery client, typed entries, images, and webhooks."
+keywords = ["cms", "headless-cms", "content", "coho"]
+categories = ["api-bindings", "web-programming"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+
+[features]
+default = ["reqwest"]
+# The HTTP client reads use when none is given. Without it, pass a `Transport` of your own.
+reqwest = ["dep:reqwest"]
+
+[dependencies]
+base64 = "0.22"
+chrono = { version = "0.4", default-features = false, features = ["std", "clock", "serde"] }
+hmac = "0.12"
+http = "1"
+percent-encoding = "2"
+regex = "1"
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "http2"], optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tracing = { version = "0.1", default-features = false, features = ["std"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt"] }
+
+[lints]
+workspace = true

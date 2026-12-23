@@ -1,0 +1,30 @@
+[package]
+name = "coho-codegen"
+description = "Generate Rust types and a typed client from a Coho CMS project's content types."
+keywords = ["cms", "headless-cms", "codegen", "coho"]
+categories = ["command-line-utilities", "development-tools"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+
+[dependencies]
+percent-encoding = "2"
+rpassword = "7"
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.10"
+ureq = { version = "3", features = ["json"] }
+
+[dev-dependencies]
+chrono = { version = "0.4", default-features = false }
+coho-delivery = { path = "../coho-delivery" }
+http = "1"
+tempfile = "3"
+tokio = { version = "1", features = ["macros", "rt"] }
+
+[lints]
+workspace = true

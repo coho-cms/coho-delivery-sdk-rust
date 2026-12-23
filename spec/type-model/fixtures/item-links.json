@@ -1,0 +1,144 @@
+{
+  "irVersion": "1.8",
+  "source": {
+    "project": "01920000-0000-7000-8000-00000000c0b6",
+    "ref": "v0.0.1",
+    "immutable": true,
+    "schemaHash": "sha256:d0fdcfd65592af45ae6ae3a804b7b1fe5d65f92164dd7851d6995c4ae6801c79"
+  },
+  "types": {
+    "article": {
+      "slug": "article",
+      "name": "Article",
+      "version": "01920000-0000-7000-8000-0000000000e2",
+      "fields": [
+        {
+          "id": "title",
+          "name": "title",
+          "kind": "text",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false
+        }
+      ]
+    },
+    "landing": {
+      "slug": "landing",
+      "name": "Landing",
+      "version": "01920000-0000-7000-8000-0000000000e1",
+      "fields": [
+        {
+          "id": "title",
+          "name": "title",
+          "kind": "text",
+          "presence": "always",
+          "required": true,
+          "localized": false,
+          "sortable": false
+        },
+        {
+          "id": "blocks",
+          "name": "Blocks",
+          "kind": "repeater",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "of": [
+            "hero",
+            "teaser"
+          ]
+        }
+      ]
+    }
+  },
+  "components": {
+    "hero": {
+      "slug": "hero",
+      "name": "Hero",
+      "version": "01920000-0000-7000-8000-0000000000e3",
+      "fields": [
+        {
+          "id": "heading",
+          "name": "Heading",
+          "kind": "text",
+          "presence": "maybe",
+          "required": false,
+          "localized": true,
+          "sortable": false
+        },
+        {
+          "id": "image",
+          "name": "Image",
+          "kind": "asset",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "many": false,
+          "accept": [
+            "image/*"
+          ]
+        },
+        {
+          "id": "gallery",
+          "name": "Gallery",
+          "kind": "asset",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "many": true,
+          "accept": []
+        },
+        {
+          "id": "cta",
+          "name": "Call to action",
+          "kind": "reference",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "many": false,
+          "of": [
+            "landing"
+          ]
+        }
+      ]
+    },
+    "teaser": {
+      "slug": "teaser",
+      "name": "Teaser",
+      "version": "01920000-0000-7000-8000-0000000000e4",
+      "fields": [
+        {
+          "id": "related",
+          "name": "Related",
+          "kind": "reference",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "many": true,
+          "of": [
+            "article",
+            "landing"
+          ]
+        },
+        {
+          "id": "blocks",
+          "name": "Blocks",
+          "kind": "repeater",
+          "presence": "maybe",
+          "required": false,
+          "localized": false,
+          "sortable": false,
+          "of": [
+            "hero"
+          ]
+        }
+      ]
+    }
+  }
+}

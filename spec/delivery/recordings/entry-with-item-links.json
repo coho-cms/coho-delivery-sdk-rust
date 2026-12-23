@@ -1,0 +1,87 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/v0.0.1/entries/00000000-0000-7000-8000-0000000000f4?depth=1",
+    "auth": "key"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=UTF-8",
+      "cache-control": "private, max-age=31536000, immutable",
+      "etag": true
+    },
+    "body": {
+      "roots": [
+        "00000000-0000-7000-8000-0000000000f4"
+      ],
+      "entries": {
+        "00000000-0000-7000-8000-0000000000c1": {
+          "id": "00000000-0000-7000-8000-0000000000c1",
+          "slug": "chain-1",
+          "type": "article",
+          "fields": {
+            "rank": 101,
+            "related": [
+              "00000000-0000-7000-8000-0000000000c2"
+            ]
+          }
+        },
+        "00000000-0000-7000-8000-0000000000f4": {
+          "id": "00000000-0000-7000-8000-0000000000f4",
+          "slug": "figure-4",
+          "type": "figure",
+          "fields": {
+            "caption": "With linked steps",
+            "steps": [
+              {
+                "_id": "00000000-0000-7000-8000-0000000000a5",
+                "_type": "step",
+                "image": {
+                  "id": "00000000-0000-7000-8000-0000000000e1",
+                  "slug": "bridge",
+                  "title": "The bridge",
+                  "alt": "A suspension bridge at dusk",
+                  "focalPoint": {
+                    "x": 0.25,
+                    "y": 0.75
+                  },
+                  "file": {
+                    "mediaType": "image/jpeg",
+                    "byteSize": 81234,
+                    "width": 1600,
+                    "height": 900,
+                    "filename": "Bridge at dusk.jpg"
+                  },
+                  "url": "https://assets.example.test/{project}/a/1111111111111111111111111111111111111111111111111111111111111111/Bridge%20at%20dusk.jpg",
+                  "imageUrl": "https://assets.example.test/{project}/i/1111111111111111111111111111111111111111111111111111111111111111/Bridge%20at%20dusk.jpg"
+                },
+                "minutes": 1,
+                "related": "00000000-0000-7000-8000-0000000000c1"
+              },
+              {
+                "_id": "00000000-0000-7000-8000-0000000000a6",
+                "_type": "step",
+                "image": null,
+                "minutes": 1,
+                "related": "00000000-0000-7000-8000-0000000000ff"
+              }
+            ]
+          }
+        }
+      },
+      "unresolved": {
+        "00000000-0000-7000-8000-0000000000c2": "depth",
+        "00000000-0000-7000-8000-0000000000ff": "absent"
+      },
+      "warnings": [
+        {
+          "code": "ASSET_MISSING",
+          "entry": "00000000-0000-7000-8000-0000000000f4",
+          "field": "steps/1/image",
+          "asset": "00000000-0000-7000-8000-0000000000ef"
+        }
+      ]
+    }
+  }
+}
