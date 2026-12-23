@@ -5,17 +5,15 @@ of your own content types, and the generator that writes them. Two crates:
 
 | Crate | |
 |---|---|
-| `coho-delivery` | The library an application reads content with |
-| `coho-codegen` | The command that generates an application's types |
-
-They are not on crates.io yet, so for now they come from this repository:
+| [`coho-delivery`](https://crates.io/crates/coho-delivery) | The library an application reads content with |
+| [`coho-codegen`](https://crates.io/crates/coho-codegen) | The command that generates an application's types |
 
 ```bash
-cargo add coho-delivery --git https://github.com/coho-cms/coho-delivery-sdk-rust --branch v2026.3.1
+cargo add coho-delivery
 ```
 
 ```bash
-cargo install coho-codegen --locked --git https://github.com/coho-cms/coho-delivery-sdk-rust --branch v2026.3.1
+cargo install coho-codegen --locked
 ```
 
 Rust 1.85 or later, and the Tokio runtime.

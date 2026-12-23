@@ -11,6 +11,8 @@ authors.workspace = true
 repository.workspace = true
 homepage.workspace = true
 readme.workspace = true
+# The tests read the spec, which is outside the crate, so they are not in the package.
+exclude = ["tests"]
 
 [features]
 default = ["reqwest"]
