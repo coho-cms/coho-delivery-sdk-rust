@@ -221,7 +221,7 @@ async fn every_refusal_carries_its_code_and_status() {
         let error = ask(&client, recorded["request"]["path"].as_str().unwrap()).await;
         assert_eq!(problem["code"], error.code, "{name}");
         assert_eq!(error.status, status, "{name}");
-        assert_eq!(error.problem.as_ref(), Some(problem), "{name}");
+        assert_eq!(error.problem.as_deref(), Some(problem), "{name}");
         assert!(
             error.to_string().starts_with(&format!("{}: ", error.code)),
             "{name}"

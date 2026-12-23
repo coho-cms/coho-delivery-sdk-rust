@@ -364,7 +364,7 @@ impl<'a> Generator<'a> {
                 let mut fields = ancestor.fields().into_iter();
                 fields.find(|found| found.id() == field.id())
             })
-            .last()
+            .next_back()
             .unwrap_or(field)
     }
 

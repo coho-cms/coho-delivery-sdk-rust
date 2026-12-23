@@ -378,7 +378,6 @@ fn one(depth: Option<u32>, locale: Option<&str>) -> Query {
 }
 
 /// A single read, whose refusal for a missing entry is a `None`, not an error.
-#[allow(clippy::result_large_err)]
 fn missing_is_none(
     answer: Result<Arc<Graph>, DeliveryError>,
 ) -> Result<Option<Arc<Graph>>, DeliveryError> {

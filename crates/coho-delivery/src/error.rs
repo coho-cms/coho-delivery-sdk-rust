@@ -13,7 +13,7 @@ use serde_json::Value;
 /// and a request that never got an answer `UNREACHABLE`.
 ///
 /// An entry that does not exist is not an error: a read of one answers `None`.
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 #[non_exhaustive]
 pub struct DeliveryError {
     /// The HTTP status, or 0 when there was no answer.
@@ -23,7 +23,7 @@ pub struct DeliveryError {
     /// The code, what the server said, and what to check.
     pub message: String,
     /// The problem document as the server sent it, when there was one.
-    pub problem: Option<Value>,
+    pub problem: Option<Box<Value>>,
 }
 
 impl DeliveryError {
@@ -32,7 +32,7 @@ impl DeliveryError {
             status,
             code: code.to_owned(),
             message,
-            problem,
+            problem: problem.map(Box::new),
         }
     }
 }
@@ -40,6 +40,14 @@ impl DeliveryError {
 impl fmt::Display for DeliveryError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str(&self.message)
+    }
+}
+
+/// The message, as `Display` writes it: a `main` that returns this error prints it with `Debug`,
+/// and what it prints is for a person to read.
+impl fmt::Debug for DeliveryError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        fmt::Display::fmt(self, f)
     }
 }
 
